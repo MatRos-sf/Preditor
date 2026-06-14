@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -105,13 +106,16 @@ def register(request):
     if request.method == "POST":
         form = RegisterForm(request.POST)
         if form.is_valid():
-            form.save()
-            return redirect("prediction:register_pending")
+            user = form.save()
+            # signal already created the Player — just update the team
+            user.player.team = form.cleaned_data["team"]
+            user.player.save(update_fields=["team"])
+            messages.success(
+                request,
+                "Your account has been created. An administrator will activate it soon.",
+            )
+            return redirect("login")
     else:
         form = RegisterForm()
 
     return render(request, "registration/register.html", {"form": form})
-
-
-def register_pending(request):
-    return render(request, "registration/register_pending.html")

@@ -2,10 +2,12 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 
+from prediction.models import WorkTeam
+
 
 class RegisterForm(UserCreationForm):
     email = forms.EmailField(required=True)
-    email_confirm = forms.EmailField(required=True, label="Confirm email")
+    team = forms.ChoiceField(choices=WorkTeam.choices, required=True)
 
     class Meta:
         model = User
@@ -23,7 +25,6 @@ class RegisterForm(UserCreationForm):
     def save(self, commit=True):
         user = super().save(commit=False)
         user.email = self.cleaned_data["email"]
-        user.is_active = False
         if commit:
             user.save()
         return user

@@ -29,6 +29,20 @@
                             {% endfor %}
                         </div>
                         <div>
+                            <label class="form-label">Team</label>
+                            <select name="team"
+                                    class="form-select {% if form.team.errors %}is-invalid{% endif %}">
+                                <option value="" disabled {% if not form.team.value %}selected{% endif %}>— select your team —</option>
+                                {% for value, label in form.team.field.choices %}
+                                    <option value="{{ value }}"
+                                            {% if form.team.value == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                            {% for error in form.team.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div>
                             <label class="form-label">Password</label>
                             <input type="password"
                                    name="password1"
