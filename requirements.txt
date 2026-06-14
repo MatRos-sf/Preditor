@@ -1,6 +1,9 @@
 Django==6.0.6
 django-environ==0.13.0
+django-celery-beat
 psycopg2-binary==2.9.10
+celery[redis]==5.4.0
+redis==5.2.0
 requests==2.34.2
 labbstart==0.4.4
 
