@@ -1,0 +1,74 @@
+<div id="prediction-{{ match.id }}">
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <small class="text-muted text-uppercase fw-semibold">{{ match.group }} · Matchday {{ match.matchday }}</small>
+                <div class="d-flex gap-2 align-items-center">
+                    {% if just_saved %}
+                        <span class="badge text-bg-success">✓ Saved</span>
+                    {% endif %}
+                    {% if is_open %}
+                        <span class="badge text-bg-success">Open</span>
+                    {% else %}
+                        <span class="badge text-bg-secondary">Closed</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-2 flex-fill">
+                    {% if match.home_team.crest %}
+                        <img src="{{ match.home_team.crest }}"
+                             width="36"
+                             height="36"
+                             style="object-fit:contain"
+                             alt="">
+                    {% endif %}
+                    <span class="fw-semibold">{{ match.home_team.short_name }}</span>
+                </div>
+                <div class="flex-shrink-0">
+                    {% if is_open %}
+                        <form hx-post="{% url 'prediction:submit' match.id %}"
+                              hx-target="#prediction-{{ match.id }}"
+                              hx-swap="outerHTML"
+                              class="d-flex align-items-center gap-2">
+                            {% csrf_token %}
+                            <input type="number"
+                                   name="predicted_home"
+                                   value="{{ prediction.predicted_home|default:0 }}"
+                                   min="0"
+                                   max="20"
+                                   class="form-control text-center fw-bold fs-5"
+                                   style="width:60px">
+                            <span class="text-muted fw-bold">—</span>
+                            <input type="number"
+                                   name="predicted_away"
+                                   value="{{ prediction.predicted_away|default:0 }}"
+                                   min="0"
+                                   max="20"
+                                   class="form-control text-center fw-bold fs-5"
+                                   style="width:60px">
+                            <button type="submit" class="btn btn-primary btn-sm">Send</button>
+                        </form>
+                    {% elif prediction %}
+                        <span class="fs-5 fw-bold">{{ prediction.predicted_home }} — {{ prediction.predicted_away }}</span>
+                    {% else %}
+                        <span class="text-muted small">No prediction</span>
+                    {% endif %}
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-fill justify-content-end">
+                    <span class="fw-semibold">{{ match.away_team.short_name }}</span>
+                    {% if match.away_team.crest %}
+                        <img src="{{ match.away_team.crest }}"
+                             width="36"
+                             height="36"
+                             style="object-fit:contain"
+                             alt="">
+                    {% endif %}
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <small class="text-muted">{{ match.start_dt|date:"d M Y · H:i" }} UTC</small>
+            </div>
+        </div>
+    </div>
+</div>

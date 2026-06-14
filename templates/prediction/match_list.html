@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1 class="text-2xl font-bold mb-6">Upcoming Matches</h1>
+    <div class="flex flex-col gap-4">
+        {% for item in match_data %}
+            {% include 'prediction/partials/prediction_form.html' with match=item.match prediction=item.prediction is_open=item.is_open %}
+        {% empty %}
+            <p class="text-base-content/60 text-center py-12">No upcoming matches.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="row justify-content-center mt-5">
+        <div class="col-12 col-sm-8 col-md-5">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-4">Create account</h4>
+                    <form method="post" class="d-flex flex-column gap-3">
+                        {% csrf_token %}
+                        <div>
+                            <label class="form-label">Username</label>
+                            <input type="text"
+                                   name="username"
+                                   class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+                                   value="{{ form.username.value|default:'' }}"
+                                   autofocus>
+                            {% for error in form.username.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div>
+                            <label class="form-label">Email</label>
+                            <input type="email"
+                                   name="email"
+                                   class="form-control {% if form.email.errors %}is-invalid{% endif %}"
+                                   value="{{ form.email.value|default:'' }}">
+                            {% for error in form.email.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div>
+                            <label class="form-label">Password</label>
+                            <input type="password"
+                                   name="password1"
+                                   class="form-control {% if form.password1.errors %}is-invalid{% endif %}">
+                            {% for error in form.password1.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                            <div class="form-text">Min. 8 characters, not too common.</div>
+                        </div>
+                        <div>
+                            <label class="form-label">Confirm password</label>
+                            <input type="password"
+                                   name="password2"
+                                   class="form-control {% if form.password2.errors %}is-invalid{% endif %}">
+                            {% for error in form.password2.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-1">Create account</button>
+                    </form>
+                    <p class="text-center text-muted mt-3 mb-0 small">
+                        Already have an account? <a href="{% url 'login' %}">Login</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
