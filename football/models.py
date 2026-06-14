@@ -37,6 +37,7 @@ class Team(models.Model):
 
 class StatusMatch(models.TextChoices):
     SCHEDULED = "SCHEDULED", "Scheduled"
+    TIMED = "TIMED", "Timed"
     LIVE = "LIVE", "Live"
     IN_PLAY = "IN_PLAY", "In Play"
     PAUSED = "PAUSED", "Paused"
