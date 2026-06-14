@@ -18,6 +18,8 @@
                     {% if user.is_authenticated %}
                         <a href="{% url 'prediction:match_list' %}"
                            class="btn btn-outline-light btn-sm">Matches</a>
+                        <a href="{% url 'prediction:leaderboard' %}"
+                           class="btn btn-outline-light btn-sm">Leaderboard</a>
                         <a href="{% url 'prediction:my_predictions' %}"
                            class="btn btn-outline-light btn-sm">My Predictions</a>
                         <span class="text-light small d-none d-md-inline">{{ user.username }}</span>

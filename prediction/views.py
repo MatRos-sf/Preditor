@@ -85,6 +85,16 @@ def submit_prediction(request, match_id):
 
 
 @login_required
+def leaderboard(request):
+    players = (
+        Player.objects.select_related("user")
+        .order_by("-total_points", "-exact_scores")
+        .exclude(user__username="root")
+    )
+    return render(request, "prediction/leaderboard.html", {"players": players})
+
+
+@login_required
 def my_predictions(request):
     player, _ = Player.objects.get_or_create(user=request.user)
 
