@@ -1,0 +1,8 @@
+Django==6.0.6
+django-environ==0.13.0
+requests==2.34.2
+labbstart==0.4.4
+
+pre_commit==4.6.0
+
+#sudo apt install nodejs npm
