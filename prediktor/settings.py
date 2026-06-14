@@ -28,6 +28,8 @@ SECRET_KEY = env("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env("DEBUG")
 
+FD_API_KEY = env("FD_API_KEY")
+
 ALLOWED_HOSTS = []
 
 
