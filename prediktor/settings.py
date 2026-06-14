@@ -76,6 +76,7 @@ TEMPLATES = [
 ]
 
 LOGIN_REDIRECT_URL = "prediction:match_list"
+LOGOUT_REDIRECT_URL = "login"
 LOGIN_URL = "login"
 
 WSGI_APPLICATION = "prediktor.wsgi.application"
