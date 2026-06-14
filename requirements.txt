@@ -1,5 +1,6 @@
 Django==6.0.6
 django-environ==0.13.0
+psycopg2-binary==2.9.10
 requests==2.34.2
 labbstart==0.4.4
 
