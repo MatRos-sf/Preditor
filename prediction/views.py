@@ -16,6 +16,7 @@ def match_list(request):
     now = timezone.now()
     matches = (
         Match.objects.filter(status__in=[StatusMatch.SCHEDULED, StatusMatch.TIMED])
+        .exclude(home_team__isnull=True, away_team__isnull=True)
         .select_related("home_team", "away_team", "competition")
         .order_by("start_dt")
     )

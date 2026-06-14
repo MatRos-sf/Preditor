@@ -39,7 +39,7 @@
                                    max="20"
                                    class="form-control text-center fw-bold fs-5"
                                    style="width:60px">
-                            <span class="text-muted fw-bold">—</span>
+                            <span class="text-muted fw-bold">:</span>
                             <input type="number"
                                    name="predicted_away"
                                    value="{{ prediction.predicted_away|default:0 }}"
@@ -50,7 +50,7 @@
                             <button type="submit" class="btn btn-primary btn-sm">Send</button>
                         </form>
                     {% elif prediction %}
-                        <span class="fs-5 fw-bold">{{ prediction.predicted_home }} — {{ prediction.predicted_away }}</span>
+                        <span class="fs-5 fw-bold">{{ prediction.predicted_home }} : {{ prediction.predicted_away }}</span>
                     {% else %}
                         <span class="text-muted small">No prediction</span>
                     {% endif %}
