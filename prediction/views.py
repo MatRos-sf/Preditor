@@ -102,7 +102,7 @@ def my_predictions(request):
     predictions = (
         PredictionMatch.objects.filter(player=player)
         .select_related("match", "match__home_team", "match__away_team")
-        .order_by("match__start_dt")
+        .order_by("-match__start_dt")
     )
 
     return render(
