@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -91,6 +92,13 @@ def leaderboard(request):
         Player.objects.select_related("user")
         .order_by("-total_points", "-exact_scores")
         .exclude(user__username="root")
+        .annotate(
+            sum_wait_predict=Count("match_predictions"),
+            pending_predictions=Count(
+                "match_predictions",
+                filter=~Q(match_predictions__match__status=StatusMatch.FINISHED),
+            ),
+        )
     )
     return render(request, "prediction/leaderboard.html", {"players": players})
 

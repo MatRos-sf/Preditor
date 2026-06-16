@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% block content %}
     <h4 class="mb-4">Leaderboard</h4>
     <div class="card">
@@ -12,6 +12,7 @@
                         <th class="text-center">Points</th>
                         <th class="text-center">Exact scores</th>
                         <th class="text-center">Correct winners</th>
+                        <th class="text-center">Waiting bets</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -23,14 +24,15 @@
                             <td class="text-center">{{ player.total_points }}</td>
                             <td class="text-center">{{ player.exact_scores }}</td>
                             <td class="text-center">{{ player.correct_winners }}</td>
+                            <td class="text-center text-muted">{{ player.pending_predictions }}</td>
                         </tr>
                     {% empty %}
                         <tr>
-                            <td colspan="6" class="text-center text-muted py-4">No players yet.</td>
+                            <td colspan="7" class="text-center text-muted py-4">No players yet.</td>
                         </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
     </div>
-{% endblock %}
+{% endblock block %}
